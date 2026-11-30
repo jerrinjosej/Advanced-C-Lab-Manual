@@ -13,40 +13,37 @@ Else
 -	Print "Vaccine Eligibility: Yes"
 5.	Print details (e.age, e.n)
 6.	Return 0
- 
-Program:
 
+Program:
 ~~~
-#include<stdio.h>
-struct person{
-    int x;
-    char y[20];
+#include <stdio.h>
+
+struct eligible
+{
+    int age;
+    char n[50];
 };
+
 int main()
 {
-   struct person p;
-   printf("Enter age: ");
-   scanf("%d",&p.x);
-   printf("Enter Name: ");
-   scanf("%s",p.y);
-   printf("Age:%d\n",p.x);
-   printf("Name:%s\n",p.y);
-   
-   if(p.x>6)
-   {
-       printf("eligibility:yes");
-   }
-   else
-   {
-       printf("eligibility:no");
-   }
+    struct eligible e;
+
+    printf("Enter age: ");
+    scanf("%d", &e.age);
+    printf("Enter name: ");
+    scanf("%s", e.n);
+
+    if (e.age <= 6)
+        printf("Vaccine Eligibility: No\n");
+    else
+        printf("Vaccine Eligibility: Yes\n");
+
+    printf("Age: %d\n", e.age);
+    printf("Name: %s\n", e.n);
 }
 ~~~
-
-
 Output:
-<img width="918" height="227" alt="image" src="https://github.com/user-attachments/assets/af650343-05e6-4d5f-98d6-2b972a26ac90" />
-
+<img width="572" height="267" alt="image" src="https://github.com/user-attachments/assets/5a5b6751-3322-4661-a314-b902fb61a8ba" />
 
 
 Result:
@@ -66,45 +63,47 @@ Algorithm:
 5.	Call the add function with n as an argument.
 6.	Print the result returned by the add function.
 7.	Return 0
- 
+
 Program:
 ~~~
-#include<stdio.h>
+#include <stdio.h>
 
-struct numbers {
+struct numbers
+{
     int a;
     int b;
 };
 
-int add(struct numbers n) {
-    return n.a + n.b;
+struct numbers add(struct numbers x)
+{
+    struct numbers result;
+    result.a = x.a + x.b;
+    result.b = 0;
+    return result;
 }
 
-int main() {
-    struct numbers num;
-    int sum;
-    scanf("%d %d", &num.a, &num.b);
-    sum = add(num);
-    printf("%d", sum);
-    return 0;
+int main()
+{
+    struct numbers n, r;
+
+    printf("Enter the values of a and b: ");
+    scanf("%d %d", &n.a, &n.b);
+
+    r = add(n);
+
+    printf("Sum = %d\n", r.a);
 }
 ~~~
-
-
-
 Output:
 
-<img width="775" height="342" alt="image" src="https://github.com/user-attachments/assets/030b5b17-8d2d-445f-b266-961b51d7ec6e" />
-
-
-
+<img width="558" height="321" alt="image" src="https://github.com/user-attachments/assets/63076ba6-f810-49fd-96f9-42815485d25d" />
 
 
 Result:
 Thus, the program is verified successfully
 
 
- 
+
 EXP.NO:3 C PROGRAM TO READ A FILE NAME FROM USER AND WRITE THAT FILE USING FOPEN()
 
 Aim:
@@ -126,42 +125,42 @@ Use scanf to input the file name into the name array.
 3.	Print a message indicating that the file has been closed.
 4.	End the main function.
 5.	Return 0 to indicate successful program execution.
- 
+
 Program:
 ~~~
 #include <stdio.h>
+#include <stdlib.h>
+
 int main()
 {
-    char fn[100];
-    scanf("%s",fn);
-    FILE *file=fopen(fn,"w");
-    printf("%s File Created Successfully\n",fn);
-    printf("%s File Opened\n",fn);
-    fclose(file);
-    printf("%s File Closed\n",fn);
+    FILE *p;
+    char name[50];
+
+    printf("Enter the file name: ");
+    scanf("%s", name);
+
+    printf("File %s created successfully\n", name);
+
+    p = fopen(name, "w");
+    if (p == NULL)
+    {
+        printf("Error: unable to open the file\n");
+        exit(1);
+    }
+
+    printf("File opened successfully\n");
+
+    fclose(p);
+    printf("File closed\n");
 }
 ~~~
-
-
-
 Output:
 
-<img width="1057" height="417" alt="image" src="https://github.com/user-attachments/assets/f986d49c-5008-4618-bfc9-d4d1a39874fe" />
-
-
-
-
-
-
-
-
-
-
-
+<img width="855" height="387" alt="image" src="https://github.com/user-attachments/assets/a061fb85-d59b-4236-978e-32d428df1821" />
 
 Result:
 Thus, the program is verified successfully
- 
+
 
 
 EXP NO:4   PROGRAM TO READ A FILE NAME FROM USER, WRITE THAT FILE AND INSERT TEXT IN TO THAT FILE
@@ -183,40 +182,45 @@ Use scanf to input the file name into the name array and the number of strings i
 3.	Print a message indicating that data has been added successfully.
 4.	End the main function.
 5.	Return 0 to indicate successful program execution.
- 
+
 Program:
 ~~~
 #include <stdio.h>
+#include <stdlib.h>
+
 int main()
 {
-    char fn[100];
-    scanf("%s",fn);
-    
-    FILE *file=fopen(fn,"w");
-    printf("%s Opened\n",fn);
-    
-    int n;
-    char wd[100];
-    scanf("%d",&n);
-    for(int i=0;i<n;i++)
+    FILE *p;
+    char name[50], text[100];
+    int num, i;
+
+    printf("Enter the file name: ");
+    scanf("%s", name);
+    printf("Enter the number of strings: ");
+    scanf("%d", &num);
+
+    p = fopen(name, "w");
+    if (p == NULL)
     {
-        scanf("%s",wd);
-        fputs(wd,file);
+        printf("Error: unable to open the file\n");
+        exit(1);
     }
-    printf("Data added Successfully");
+    printf("File opened successfully\n");
+
+    for (i = 0; i < num; i++)
+    {
+        printf("Enter string %d: ", i + 1);
+        scanf("%s", text);
+        fputs(text, p);
+        fputs("\n", p);
+    }
+    fclose(p);
+    printf("Data added successfully\n");
 }
 ~~~
-
-
-
-
 Output:
-<img width="1057" height="402" alt="image" src="https://github.com/user-attachments/assets/e6431266-003a-4727-9a5a-78f729eb8710" />
 
-
-
-
-
+<img width="747" height="375" alt="image" src="https://github.com/user-attachments/assets/4acda18e-3f41-432a-be02-953c9ce84601" />
 
 
 Result:
@@ -260,45 +264,45 @@ Program:
 ~~~
 #include <stdio.h>
 #include <stdlib.h>
-struct Subject
+
+struct subject
 {
-    char name[20];
+    char name[50];
     int marks;
 };
+
 int main()
 {
-    int i,n;
-    scanf("%d",&n);
-    struct Subject *s = (struct Subject *)malloc(n*sizeof(struct Subject));
-    if(s==NULL)
+    struct subject *s;
+    int n, i;
+    printf("Enter the number of subjects: ");
+    scanf("%d", &n);
+    s = (struct subject *)malloc(n * sizeof(struct subject));
+    if (s == NULL)
     {
-        printf("Memory Alocation Failed\n");
-        return 1;
+        printf("Memory allocation failed\n");
+        exit(1);
     }
-    for(i=0;i<n;i++)
+    for (i = 0; i < n; i++)
     {
-        scanf("%s %d",s[i].name,&s[i].marks);
+        printf("Enter name of subject %d: ", i + 1);
+        scanf("%s", s[i].name);
+        printf("Enter marks: ");
+        scanf("%d", &s[i].marks);
     }
-    for(i=0;i<n;i++)
+
+    printf("\nSubject Details\n");
+    for (i = 0; i < n; i++)
     {
-        printf("%s  %d\n",s[i].name,s[i].marks);
+        printf("Subject: %s, Marks: %d\n", s[i].name, s[i].marks);
     }
-    
-    free (s);
-    
-    return 0;
+
+    free(s);
 }
 ~~~
-
-
-
-
 Output:
-<img width="792" height="214" alt="image" src="https://github.com/user-attachments/assets/304a9c70-9eae-4f70-90b7-6007184aa457" />
 
-
-
-
+<img width="461" height="521" alt="image" src="https://github.com/user-attachments/assets/98ef8725-fb8e-45c9-87cc-c202324a4e3a" />
 
 
 Result:
